@@ -1,0 +1,54 @@
+###
+POST http://localhost:5000/api/users/login
+Content-Type: application/json
+
+{
+  "email": "umar@example.com",
+  "password": "123456"
+}
+###
+# Get Profile (Protected Route)
+GET http://localhost:5000/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MGEwZmE4N2I4ODU0ZTU1MDk3NzViMyIsImVtYWlsIjoidW1hckBleGFtcGxlLmNvbSIsImlzQWRtaW4iOmZhbHNlLCJpYXQiOjE3NjIyNjgwOTMsImV4cCI6MTc2Mjg3Mjg5M30.fua7QyaDUQnHNUd2kn3OB6WjJzrLZ9KXzC0PJL9wW-w
+
+
+###
+# Add a Vehicle (Protected)
+POST http://localhost:5000/api/vehicles/add
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MGEwZmE4N2I4ODU0ZTU1MDk3NzViMyIsImVtYWlsIjoidW1hckBleGFtcGxlLmNvbSIsImlzQWRtaW4iOmZhbHNlLCJpYXQiOjE3NjIyNjgwOTMsImV4cCI6MTc2Mjg3Mjg5M30.fua7QyaDUQnHNUd2kn3OB6WjJzrLZ9KXzC0PJL9wW-w
+
+{
+  "name": "Honda City",
+  "type": "car",
+  "brand": "Honda",
+  "rentPerHour": 500,
+  "image": "https://example.com/honda-city.jpg",
+  "fuelType": "petrol",
+  "capacity": 4
+}
+
+###
+# Get All Vehicles (Public)
+GET http://localhost:5000/api/vehicles
+
+
+###
+# Book a Vehicle (Protected)
+POST http://localhost:5000/api/bookings/book
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MGEwZmE4N2I4ODU0ZTU1MDk3NzViMyIsImVtYWlsIjoidW1hckBleGFtcGxlLmNvbSIsImlzQWRtaW4iOmZhbHNlLCJpYXQiOjE3NjIyNjgwOTMsImV4cCI6MTc2Mjg3Mjg5M30.fua7QyaDUQnHNUd2kn3OB6WjJzrLZ9KXzC0PJL9wW-w
+
+{
+  "vehicleId": "690a16ae0cec34bab42fa283",
+  "startTime": "2025-11-05T09:00:00Z",
+  "endTime": "2025-11-05T13:00:00Z",
+  "totalHours": 4,
+  "totalAmount": 2000
+}
+
+###
+# Get My Bookings (Protected)
+GET http://localhost:5000/api/bookings/my-bookings
+Authorization: Bearer YOUR_TOKEN_HERE
+
